@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cafemadam.example/sitemap.xml
+Sitemap: https://leflochmarcel71-byte.github.io/cafe-madam-maquette/sitemap.xml
