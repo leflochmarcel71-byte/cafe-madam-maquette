@@ -1,0 +1,169 @@
+:root {
+  --rose: #ffb1b2;      /* fond du logo */
+  --rose-pale: #ffeceb;
+  --blanc: #fffcfa;
+  --marine: #1f2a44;    /* encadrements de la vitrine */
+  --ambre: #eba52f;     /* machine à café et néon « madam » */
+  --noisette: #74563f;  /* bois des tables */
+  --display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --texte: "Newsreader", "Georgia", serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--blanc);
+  color: var(--marine);
+  font: 400 1.125rem/1.65 var(--texte);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--marine); outline-offset: 3px; }
+.wrap { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
+
+/* En-tête */
+.top { background: var(--rose); }
+.top .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding-block: 1.1rem;
+}
+.marque { font: 1.5rem/1 var(--display); text-transform: uppercase; text-decoration: none; letter-spacing: .01em; }
+.top nav { display: flex; align-items: center; gap: clamp(.9rem, 3vw, 2rem); }
+.top nav a { text-decoration: none; font-size: 1.05rem; }
+.top nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+
+.btn {
+  display: inline-block; padding: .7em 1.4em; border-radius: 999px;
+  font: 500 1rem/1.2 var(--texte); text-decoration: none;
+  border: 1.5px solid var(--marine); transition: background-color .2s, color .2s;
+}
+.btn-plein { background: var(--marine); color: var(--blanc); }
+.btn-plein:hover { background: transparent; color: var(--marine); }
+.btn-vide:hover { background: var(--marine); color: var(--blanc); }
+
+/* Ouverture : le logo en grand */
+.hero { background: var(--rose); padding-bottom: clamp(3rem, 7vw, 6rem); overflow: hidden; }
+.wordmark {
+  margin: 0; color: #fff;
+  /* « CAFÉ MADAM » en Anton fait ~4,9 em de large : taille calée pour remplir .wrap sans déborder */
+  font: 400 clamp(2.75rem, calc(19.8vw - .5rem), 15.2rem)/.86 var(--display);
+  text-transform: uppercase; letter-spacing: -.005em;
+  white-space: nowrap; padding-top: clamp(1rem, 3vw, 2.5rem);
+}
+.wordmark span { display: inline-block; }
+.wordmark small {
+  display: block; font-size: max(.22em, .8rem); letter-spacing: .04em; line-height: 1.2;
+  margin-top: .25em; color: var(--marine);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wordmark span { animation: monte .9s cubic-bezier(.2,.7,.1,1) both; }
+  .wordmark span + span { animation-delay: .12s; }
+  @keyframes monte { from { transform: translateY(35%); opacity: 0; } }
+}
+.hero-grid {
+  display: grid; grid-template-columns: 7fr 5fr; gap: clamp(2rem, 5vw, 5rem);
+  align-items: start; margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+.lead { font-size: clamp(1.4rem, 2.2vw, 1.85rem); line-height: 1.35; margin: 0 0 1rem; max-width: 22ch; }
+.hero-grid p { max-width: 42ch; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.hero figure { margin: 0; }
+/* Ratio et cadrage en haut : coupent le bas de la photo, où sont incrustés les flèches et le logo Google Maps */
+.hero figure img { width: 100%; height: auto; aspect-ratio: 1142 / 1340; object-fit: cover; object-position: top; border-radius: 4px; }
+
+/* Sections */
+section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
+h2 {
+  font: 400 clamp(2.4rem, 5vw, 4rem)/1 var(--display);
+  text-transform: uppercase; margin: 0 0 1.5rem;
+}
+h3 { font: 400 1.6rem/1.1 var(--display); text-transform: uppercase; margin: 0 0 1.25rem; }
+
+.lieu .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+.lieu p { max-width: 58ch; }
+.lieu ul { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: .5rem; }
+.lieu li::before { content: ""; display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: var(--rose); margin-right: .7em; }
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+.photos img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; }
+.photos img:last-child { margin-top: 4rem; }
+
+/* Carte */
+.carte { background: var(--rose-pale); }
+.carte-intro { max-width: 62ch; margin: 0 0 1rem; }
+.colonnes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(2rem, 4vw, 4rem); }
+.menu { list-style: none; padding: 0; margin: 0; }
+.menu li { margin-bottom: 1.15rem; }
+.ligne { display: flex; align-items: baseline; gap: .5rem; font-weight: 500; }
+.ligne::after { content: ""; order: 1; flex: 1; border-bottom: 1.5px dotted var(--noisette); transform: translateY(-.3em); }
+.ligne span:last-child { order: 2; font-variant-numeric: tabular-nums; }
+.menu em { display: block; color: var(--noisette); font-size: 1rem; line-height: 1.45; }
+.menu .note { font-style: italic; color: var(--noisette); font-size: 1rem; }
+.base { max-width: 62ch; margin: 0 0 2.5rem; }
+.brunchs {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(2rem, 4vw, 4rem);
+  padding-bottom: clamp(3rem, 6vw, 4.5rem); margin-bottom: clamp(3rem, 6vw, 4.5rem);
+  border-bottom: 1.5px solid var(--marine);
+}
+.brunchs ul { list-style: none; padding: 0; margin: 0; }
+.brunchs li { margin-bottom: .6rem; }
+/* Prix cerclé, comme sur la carte papier du café */
+.prix h3 { display: flex; align-items: center; gap: .75rem; }
+.rond {
+  display: inline-grid; place-items: center; width: 2.2em; height: 2.2em; flex: none;
+  border: 1.5px solid currentColor; border-radius: 50%;
+  font: 500 1rem/1 var(--texte); font-variant-numeric: tabular-nums;
+}
+.colonnes + .colonnes { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.du-jour { background: var(--ambre); padding: 1.25rem 1.4rem; border-radius: 4px; margin-top: 2rem; }
+.du-jour h3 { margin-bottom: .5rem; }
+.du-jour p { margin: 0; }
+.carte-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-content: start; }
+.carte-photos img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; }
+
+/* Bandeau collection */
+.collection { background: var(--rose); padding: 1.6rem 0; }
+.collection .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+.collection p { margin: 0; font-size: 1.2rem; }
+
+/* Infos pratiques */
+.infos { background: var(--marine); color: var(--blanc); }
+.infos h2 { color: var(--rose); }
+.infos :focus-visible { outline-color: var(--rose); }
+.infos .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2.5rem, 6vw, 6rem); }
+.infos dl { margin: 0 0 2.5rem; display: grid; grid-template-columns: auto 1fr; gap: .6rem 1.5rem; }
+.infos dt { color: var(--rose); }
+.infos dd { margin: 0; }
+.horaires { width: 100%; border-collapse: collapse; max-width: 26rem; }
+.horaires caption { text-align: left; font: 400 1.6rem/1.1 var(--display); text-transform: uppercase; color: var(--rose); margin-bottom: .75rem; }
+.horaires th, .horaires td { text-align: left; padding: .55rem 0; border-bottom: 1px solid rgb(255 252 250 / .18); font-weight: 400; }
+.horaires td { text-align: right; font-variant-numeric: tabular-nums; }
+.horaires tr.aujourdhui { color: var(--rose); }
+.horaires tr.aujourdhui th::after { content: " (aujourd’hui)"; font-style: italic; }
+:lang(en) .horaires tr.aujourdhui th::after { content: " (today)"; }
+.carte-plan { display: flex; flex-direction: column; gap: 1rem; }
+.carte-plan iframe {
+  width: 100%; flex: 1; min-height: 380px; border: 0; border-radius: 4px;
+  filter: grayscale(1) sepia(.2) contrast(.95);
+}
+.infos .btn { border-color: var(--rose); color: var(--marine); background: var(--rose); align-self: flex-start; }
+.infos .btn:hover { background: transparent; color: var(--rose); }
+
+footer { background: var(--marine); color: rgb(255 252 250 / .7); font-size: .95rem; border-top: 1px solid rgb(255 252 250 / .15); }
+footer address { font-style: normal; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding-block: 1.5rem; }
+
+@media (max-width: 860px) {
+  .hero-grid, .lieu .wrap, .infos .wrap { grid-template-columns: 1fr; }
+  .colonnes, .brunchs { grid-template-columns: 1fr; gap: 2.5rem; }
+  .lead { max-width: none; }
+  /* Carré qui garde le néon et s'arrête au-dessus des flèches Google Maps (bas de la photo) */
+  .hero figure img { aspect-ratio: 1; object-position: 50% 54%; }
+  /* Photos sources de 310 px de large : on ne les agrandit pas au-delà */
+  .photos, .carte-photos { max-width: 40rem; }
+}
+@media (max-width: 520px) {
+  .top .wrap { flex-direction: column; align-items: flex-start; gap: .6rem; }
+  .top .btn { display: none; }
+  .photos img:last-child { margin-top: 2rem; }
+}
