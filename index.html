@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Madam | Brunch et café de spécialité à Paris 2e</title>
+<meta name="description" content="Café de spécialité et brunch au 150 rue Saint-Denis, Paris 2e, près de Montorgueil. Formules brunch dès 17 €, œufs, salades et buns. Ouvert 7 j/7.">
+<!--
+  Maquette proposée au Café Madam.
+  Avant mise en ligne :
+  - robots : supprimer la balise <meta name="robots" content="noindex"> juste en dessous
+    (elle empêche Google d'indexer la démo en ligne avant l'accord du café) ;
+  - domaine : remplacer « https://cafemadam.example » (adresse fictive) par le vrai nom de domaine,
+    partout : ce fichier, robots.txt et sitemap.xml ;
+  - photos (dossier img/) : clichés publiés sur Google Maps, fournis pour la maquette.
+    Les remplacer par les photos du café ou obtenir l'accord de leurs auteurs ;
+  - carte : reprise de la carte papier du café (en anglais sur l'original, traduite ici),
+    à revérifier ; les boissons n'ont pas de prix sur la carte fournie ;
+  - horaires : ceux de la fiche Google Maps du café (décembre 2026). Si ils changent,
+    les modifier à deux endroits : le tableau « Horaires » et le bloc JSON-LD ci-dessous.
+-->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://cafemadam.example/">
+<meta name="theme-color" content="#ffb1b2">
+<link rel="icon" type="image/png" href="img/icone.png">
+<link rel="apple-touch-icon" href="img/icone.png">
+
+<!-- Aperçu lors d'un partage (WhatsApp, Facebook, Messages, LinkedIn, X…) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Café Madam">
+<meta property="og:title" content="Café Madam | Brunch et café de spécialité à Paris 2e">
+<meta property="og:description" content="Café de spécialité et brunch au 150 rue Saint-Denis, près de Montorgueil. Formules brunch dès 17 €. Ouvert 7 j/7.">
+<meta property="og:url" content="https://cafemadam.example/">
+<meta property="og:image" content="https://cafemadam.example/img/og-cafe-madam.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Café Madam, Paris : café de spécialité et brunch, 150 rue Saint-Denis">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Fiche établissement pour Google (adresse, horaires, téléphone) : doit rester identique au contenu de la page -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "@id": "https://cafemadam.example/#cafe",
+  "name": "Café Madam",
+  "description": "Café de spécialité et brunch au 150 rue Saint-Denis, Paris 2e, depuis 2012.",
+  "url": "https://cafemadam.example/",
+  "image": [
+    "https://cafemadam.example/img/og-cafe-madam.jpg",
+    "https://cafemadam.example/img/smoothie-terrasse.webp"
+  ],
+  "logo": "https://cafemadam.example/img/icone.png",
+  "telephone": "+33 1 40 39 01 45",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "150 rue Saint-Denis",
+    "postalCode": "75002",
+    "addressLocality": "Paris",
+    "addressCountry": "FR"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 48.8656045, "longitude": 2.3506744 },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Friday"], "opens": "08:30", "closes": "16:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "08:00", "closes": "16:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "18:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "17:00" }
+  ],
+  "servesCuisine": ["Brunch", "Café de spécialité"],
+  "priceRange": "€€",
+  "hasMenu": "https://cafemadam.example/#carte",
+  "foundingDate": "2012-06",
+  "sameAs": [
+    "https://www.instagram.com/cafemadamparis/",
+    "https://www.facebook.com/cafemadam/"
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #ffb1b2;      /* fond du logo */
+    --rose-pale: #ffeceb;
+    --blanc: #fffcfa;
+    --marine: #1f2a44;    /* encadrements de la vitrine */
+    --ambre: #eba52f;     /* machine à café et néon « madam » */
+    --noisette: #74563f;  /* bois des tables */
+    --display: "Anton", "Impact", "Arial Narrow", sans-serif;
+    --texte: "Newsreader", "Georgia", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--blanc);
+    color: var(--marine);
+    font: 400 1.125rem/1.65 var(--texte);
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--marine); outline-offset: 3px; }
+  .wrap { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* En-tête */
+  .top { background: var(--rose); }
+  .top .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; padding-block: 1.1rem;
+  }
+  .marque { font: 1.5rem/1 var(--display); text-transform: uppercase; text-decoration: none; letter-spacing: .01em; }
+  .top nav { display: flex; align-items: center; gap: clamp(.9rem, 3vw, 2rem); }
+  .top nav a { text-decoration: none; font-size: 1.05rem; }
+  .top nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+
+  .btn {
+    display: inline-block; padding: .7em 1.4em; border-radius: 999px;
+    font: 500 1rem/1.2 var(--texte); text-decoration: none;
+    border: 1.5px solid var(--marine); transition: background-color .2s, color .2s;
+  }
+  .btn-plein { background: var(--marine); color: var(--blanc); }
+  .btn-plein:hover { background: transparent; color: var(--marine); }
+  .btn-vide:hover { background: var(--marine); color: var(--blanc); }
+
+  /* Ouverture : le logo en grand */
+  .hero { background: var(--rose); padding-bottom: clamp(3rem, 7vw, 6rem); overflow: hidden; }
+  .wordmark {
+    margin: 0; color: #fff;
+    /* « CAFÉ MADAM » en Anton fait ~4,9 em de large : taille calée pour remplir .wrap sans déborder */
+    font: 400 clamp(2.75rem, calc(19.8vw - .5rem), 15.2rem)/.86 var(--display);
+    text-transform: uppercase; letter-spacing: -.005em;
+    white-space: nowrap; padding-top: clamp(1rem, 3vw, 2.5rem);
+  }
+  .wordmark span { display: inline-block; }
+  .wordmark small {
+    display: block; font-size: max(.22em, .8rem); letter-spacing: .04em; line-height: 1.2;
+    margin-top: .25em; color: var(--marine);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wordmark span { animation: monte .9s cubic-bezier(.2,.7,.1,1) both; }
+    .wordmark span + span { animation-delay: .12s; }
+    @keyframes monte { from { transform: translateY(35%); opacity: 0; } }
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 7fr 5fr; gap: clamp(2rem, 5vw, 5rem);
+    align-items: start; margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .lead { font-size: clamp(1.4rem, 2.2vw, 1.85rem); line-height: 1.35; margin: 0 0 1rem; max-width: 22ch; }
+  .hero-grid p { max-width: 42ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  .hero figure { margin: 0; }
+  /* Ratio et cadrage en haut : coupent le bas de la photo, où sont incrustés les flèches et le logo Google Maps */
+  .hero figure img { width: 100%; height: auto; aspect-ratio: 1142 / 1340; object-fit: cover; object-position: top; border-radius: 4px; }
+
+  /* Sections */
+  section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
+  h2 {
+    font: 400 clamp(2.4rem, 5vw, 4rem)/1 var(--display);
+    text-transform: uppercase; margin: 0 0 1.5rem;
+  }
+  h3 { font: 400 1.6rem/1.1 var(--display); text-transform: uppercase; margin: 0 0 1.25rem; }
+
+  .lieu .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+  .lieu p { max-width: 58ch; }
+  .lieu ul { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: .5rem; }
+  .lieu li::before { content: ""; display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: var(--rose); margin-right: .7em; }
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+  .photos img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; }
+  .photos img:last-child { margin-top: 4rem; }
+
+  /* Carte */
+  .carte { background: var(--rose-pale); }
+  .carte-intro { max-width: 62ch; margin: 0 0 1rem; }
+  .colonnes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(2rem, 4vw, 4rem); }
+  .menu { list-style: none; padding: 0; margin: 0; }
+  .menu li { margin-bottom: 1.15rem; }
+  .ligne { display: flex; align-items: baseline; gap: .5rem; font-weight: 500; }
+  .ligne::after { content: ""; order: 1; flex: 1; border-bottom: 1.5px dotted var(--noisette); transform: translateY(-.3em); }
+  .ligne span:last-child { order: 2; font-variant-numeric: tabular-nums; }
+  .menu em { display: block; color: var(--noisette); font-size: 1rem; line-height: 1.45; }
+  .menu .note { font-style: italic; color: var(--noisette); font-size: 1rem; }
+  .base { max-width: 62ch; margin: 0 0 2.5rem; }
+  .brunchs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(2rem, 4vw, 4rem);
+    padding-bottom: clamp(3rem, 6vw, 4.5rem); margin-bottom: clamp(3rem, 6vw, 4.5rem);
+    border-bottom: 1.5px solid var(--marine);
+  }
+  .brunchs ul { list-style: none; padding: 0; margin: 0; }
+  .brunchs li { margin-bottom: .6rem; }
+  /* Prix cerclé, comme sur la carte papier du café */
+  .prix h3 { display: flex; align-items: center; gap: .75rem; }
+  .rond {
+    display: inline-grid; place-items: center; width: 2.2em; height: 2.2em; flex: none;
+    border: 1.5px solid currentColor; border-radius: 50%;
+    font: 500 1rem/1 var(--texte); font-variant-numeric: tabular-nums;
+  }
+  .colonnes + .colonnes { margin-top: clamp(3rem, 6vw, 4.5rem); }
+  .du-jour { background: var(--ambre); padding: 1.25rem 1.4rem; border-radius: 4px; margin-top: 2rem; }
+  .du-jour h3 { margin-bottom: .5rem; }
+  .du-jour p { margin: 0; }
+  .carte-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-content: start; }
+  .carte-photos img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; }
+
+  /* Bandeau collection */
+  .collection { background: var(--rose); padding: 1.6rem 0; }
+  .collection .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+  .collection p { margin: 0; font-size: 1.2rem; }
+
+  /* Infos pratiques */
+  .infos { background: var(--marine); color: var(--blanc); }
+  .infos h2 { color: var(--rose); }
+  .infos :focus-visible { outline-color: var(--rose); }
+  .infos .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2.5rem, 6vw, 6rem); }
+  .infos dl { margin: 0 0 2.5rem; display: grid; grid-template-columns: auto 1fr; gap: .6rem 1.5rem; }
+  .infos dt { color: var(--rose); }
+  .infos dd { margin: 0; }
+  .horaires { width: 100%; border-collapse: collapse; max-width: 26rem; }
+  .horaires caption { text-align: left; font: 400 1.6rem/1.1 var(--display); text-transform: uppercase; color: var(--rose); margin-bottom: .75rem; }
+  .horaires th, .horaires td { text-align: left; padding: .55rem 0; border-bottom: 1px solid rgb(255 252 250 / .18); font-weight: 400; }
+  .horaires td { text-align: right; font-variant-numeric: tabular-nums; }
+  .horaires tr.aujourdhui { color: var(--rose); }
+  .horaires tr.aujourdhui th::after { content: " (aujourd’hui)"; font-style: italic; }
+  .carte-plan { display: flex; flex-direction: column; gap: 1rem; }
+  .carte-plan iframe {
+    width: 100%; flex: 1; min-height: 380px; border: 0; border-radius: 4px;
+    filter: grayscale(1) sepia(.2) contrast(.95);
+  }
+  .infos .btn { border-color: var(--rose); color: var(--marine); background: var(--rose); align-self: flex-start; }
+  .infos .btn:hover { background: transparent; color: var(--rose); }
+
+  footer { background: var(--marine); color: rgb(255 252 250 / .7); font-size: .95rem; border-top: 1px solid rgb(255 252 250 / .15); }
+  footer address { font-style: normal; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding-block: 1.5rem; }
+
+  @media (max-width: 860px) {
+    .hero-grid, .lieu .wrap, .infos .wrap { grid-template-columns: 1fr; }
+    .colonnes, .brunchs { grid-template-columns: 1fr; gap: 2.5rem; }
+    .lead { max-width: none; }
+    /* Carré qui garde le néon et s'arrête au-dessus des flèches Google Maps (bas de la photo) */
+    .hero figure img { aspect-ratio: 1; object-position: 50% 54%; }
+    /* Photos sources de 310 px de large : on ne les agrandit pas au-delà */
+    .photos, .carte-photos { max-width: 40rem; }
+  }
+  @media (max-width: 520px) {
+    .top .wrap { flex-direction: column; align-items: flex-start; gap: .6rem; }
+    .top .btn { display: none; }
+    .photos img:last-child { margin-top: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marque" href="#">Café Madam</a>
+    <nav aria-label="Navigation principale">
+      <a href="#lieu">Le lieu</a>
+      <a href="#carte">La carte</a>
+      <a href="#infos">Infos</a>
+      <a class="btn btn-plein" href="https://www.google.com/maps/dir/?api=1&amp;destination=Caf%C3%A9+Madam%2C+150+Rue+Saint-Denis%2C+75002+Paris">Itinéraire</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="titre">
+    <div class="wrap">
+      <h1 class="wordmark" id="titre"><span>Café</span> <span>Madam</span><small>Paris</small></h1>
+      <div class="hero-grid">
+        <div>
+          <p class="lead">Café de spécialité et brunch, rue Saint‑Denis.</p>
+          <p>Espresso tiré sur La Marzocco, brunchs, salades et buns, sur place, en terrasse ou à emporter. Au 150 rue Saint‑Denis (Paris 2e) depuis 2012.</p>
+          <div class="actions">
+            <a class="btn btn-plein" href="#carte">Voir la carte</a>
+            <a class="btn btn-vide" href="#infos">Horaires et accès</a>
+          </div>
+        </div>
+        <figure>
+          <img src="img/smoothie-terrasse.webp" alt="Un smoothie aux fruits rouges en terrasse, devant la vitrine et le néon « madam »" width="1142" height="1508" fetchpriority="high">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="lieu" id="lieu" aria-labelledby="titre-lieu">
+    <div class="wrap">
+      <div>
+        <h2 id="titre-lieu">Un petit café lumineux</h2>
+        <p>Entre la rue Montorgueil et les passages couverts, Café Madam sert depuis juin 2012 un café de spécialité préparé à la tasse sur la machine jaune du comptoir, avec ou sans lait végétal.</p>
+        <p>En cuisine : trois formules brunch, des œufs pochés, des salades composées et des buns.</p>
+        <p>La salle est petite. Le week-end, venez tôt ou installez-vous en terrasse.</p>
+        <ul>
+          <li>Sur place, en terrasse ou à emporter</li>
+          <li>Laits végétaux</li>
+          <li>Ouvert 7 jours sur 7</li>
+        </ul>
+      </div>
+      <div class="photos">
+        <img src="img/matcha-machine.jpg" alt="Un matcha latte à emporter posé devant la machine à café jaune" width="310" height="403" loading="lazy">
+        <img src="img/cortado-terrasse.jpg" alt="Un café au lait dans un verre, sur une table de la terrasse" width="310" height="403" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="carte" id="carte" aria-labelledby="titre-carte">
+    <div class="wrap">
+      <h2 id="titre-carte">La carte</h2>
+      <p class="carte-intro">Prix en euros. Le gâteau du jour et le plat du jour sont annoncés à l’ardoise.</p>
+
+      <p class="base">Chaque brunch comprend une boisson chaude (café, thé ou chocolat), un jus d’orange ou de pamplemousse pressé et un assortiment de pains avec beurre, confiture Alain Milliat, Nutella et miel.</p>
+      <div class="brunchs prix">
+        <div>
+          <h3>Brunch n°1 <span class="rond">17</span></h3>
+          <ul>
+            <li>Granola : yaourt, muesli, framboise</li>
+            <li>Salade de fruits frais</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Brunch n°2 <span class="rond">20</span></h3>
+          <ul>
+            <li>Pizzetta thym-origan, taboulé vert, houmous, caviar d’aubergine, feuilles de vigne, olives</li>
+            <li>Salade de fruits frais ou crème à la fleur d’oranger</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Brunch n°3 <span class="rond">23</span></h3>
+          <ul>
+            <li>Œufs pochés au choix : bénédicte au bacon, norvégienne au saumon ou florentine aux épinards, avec salade</li>
+            <li>Salade de fruits frais ou granola</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="colonnes">
+        <div>
+          <h3>Œufs</h3>
+          <ul class="menu">
+            <li><span class="ligne"><span>Œufs pochés bénédicte</span><span>12</span></span><em>Bacon, salade</em></li>
+            <li><span class="ligne"><span>Œufs pochés norvégienne</span><span>12</span></span><em>Saumon fumé, salade</em></li>
+            <li><span class="ligne"><span>Œufs pochés florentine</span><span>12</span></span><em>Épinards, salade</em></li>
+            <li><span class="ligne"><span>Œufs au plat</span><span>10</span></span><em>Salade</em></li>
+            <li><span class="ligne"><span>Omelette nature</span><span>10</span></span><em>Salade</em></li>
+            <li><span class="ligne"><span>Œufs brouillés</span><span>10</span></span><em>Salade</em></li>
+            <li class="note">Supplément bacon ou saumon : 3</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Salades et assiettes</h3>
+          <ul class="menu">
+            <li><span class="ligne"><span>Bey dips</span><span>13</span></span><em>Taboulé vert, houmous, caviar d’aubergine, feuilles de vigne, olives</em></li>
+            <li><span class="ligne"><span>Salade Cobb</span><span>15</span></span><em>Poulet grillé, bacon croustillant, œuf dur, tomates séchées, endive, avocat, roquefort</em></li>
+            <li><span class="ligne"><span>Salade Madam</span><span>14</span></span><em>Charcuterie, comté, poivrons, aubergine et tomates séchées, olives</em></li>
+            <li><span class="ligne"><span>Salade Monsieur</span><span>14</span></span><em>Saumon, mozzarella, tomates, concombre, avocat, sauce à l’aneth</em></li>
+            <li><span class="ligne"><span>Assiette mixte</span><span>14</span></span><em>Sélection de charcuteries et de fromages</em></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Buns</h3>
+          <ul class="menu">
+            <li><span class="ligne"><span>Bun veggie</span><span>11</span></span><em>Mozzarella, aubergine marinée, laitue, tomates, pesto</em></li>
+            <li><span class="ligne"><span>Bun BLT</span><span>11</span></span><em>Bacon croustillant, œuf dur, laitue, tomates, mayonnaise</em></li>
+            <li><span class="ligne"><span>Bun poulet</span><span>11</span></span><em>Poulet, laitue, tomates, caviar d’aubergine</em></li>
+            <li><span class="ligne"><span>Bun saumon</span><span>11</span></span><em>Saumon, concombre, fromage frais</em></li>
+            <li><span class="ligne"><span>Bun thon</span><span>11</span></span><em>Thon, ricotta, avocat, tomates</em></li>
+            <li class="note">Tous servis avec salade et chips.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="colonnes">
+        <div>
+          <h3>Fruits, céréales et douceurs</h3>
+          <ul class="menu">
+            <li><span class="ligne"><span>Assortiment de pains</span><span>5</span></span><em>Beurre, confiture Alain Milliat, Nutella, miel</em></li>
+            <li><span class="ligne"><span>Salade de fruits frais</span><span>5</span></span></li>
+            <li><span class="ligne"><span>Granola</span><span>5</span></span><em>Yaourt, muesli, framboise</em></li>
+            <li><span class="ligne"><span>Yaourt</span><span>4,50</span></span><em>Miel ou framboise</em></li>
+            <li><span class="ligne"><span>Crème à la fleur d’oranger</span><span>4</span></span><em>Miel ou framboise</em></li>
+            <li><span class="ligne"><span>Gâteau du jour</span><span>4</span></span><em>À l’ardoise</em></li>
+            <li><span class="ligne"><span>Fondant au chocolat</span><span>6</span></span><em>Glace vanille</em></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Au comptoir</h3>
+          <p class="comptoir">Espresso, cappuccino, flat white, latte, matcha latte, chocolat chaud, thés, smoothies et jus pressés. Laits végétaux disponibles.</p>
+          <div class="du-jour prix">
+            <h3>Plat du jour <span class="rond">12</span></h3>
+            <p>Du mardi au vendredi, à l’ardoise.</p>
+          </div>
+        </div>
+        <div class="carte-photos">
+          <img src="img/salade-cobb.jpg" alt="Une salade Cobb : poulet, avocat, bacon et tomates séchées" width="310" height="403" loading="lazy">
+          <img src="img/gateau-latte.jpg" alt="Une part de gâteau aux fruits rouges et un latte servis sur un plateau en bois" width="310" height="403" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="collection">
+    <div class="wrap">
+      <p>La collection Rue Saint-Denis Style est disponible au café.</p>
+      <a class="btn btn-vide" href="https://www.instagram.com/cafemadamparis/">Voir sur Instagram</a>
+    </div>
+  </div>
+
+  <section class="infos" id="infos" aria-labelledby="titre-infos">
+    <div class="wrap">
+      <div>
+        <h2 id="titre-infos">Venir au café</h2>
+        <dl>
+          <dt>Adresse</dt><dd>150 rue Saint-Denis, 75002 Paris</dd>
+          <dt>Métro</dt><dd>Réaumur-Sébastopol (3, 4), Étienne Marcel (4), Sentier (3)</dd>
+          <dt>Téléphone</dt><dd><a href="tel:+33140390145">01 40 39 01 45</a></dd>
+          <dt>Instagram</dt><dd><a href="https://www.instagram.com/cafemadamparis/">@cafemadamparis</a></dd>
+        </dl>
+        <table class="horaires">
+          <caption>Horaires</caption>
+          <tbody>
+            <tr data-jours="1"><th scope="row">Lundi</th><td>8 h 30 – 16 h 30</td></tr>
+            <tr data-jours="2"><th scope="row">Mardi</th><td>8 h 30 – 16 h 30</td></tr>
+            <tr data-jours="3"><th scope="row">Mercredi</th><td>8 h 30 – 16 h 30</td></tr>
+            <tr data-jours="4"><th scope="row">Jeudi</th><td>8 h – 16 h 30</td></tr>
+            <tr data-jours="5"><th scope="row">Vendredi</th><td>8 h 30 – 16 h 30</td></tr>
+            <tr data-jours="6"><th scope="row">Samedi</th><td>9 h – 18 h</td></tr>
+            <tr data-jours="0"><th scope="row">Dimanche</th><td>10 h – 17 h</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="carte-plan">
+        <iframe title="Plan : Café Madam, 150 rue Saint-Denis" loading="lazy"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=2.3462%2C48.8638%2C2.3552%2C48.8674&amp;layer=mapnik&amp;marker=48.86560%2C2.35067"></iframe>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Caf%C3%A9+Madam%2C+150+Rue+Saint-Denis%2C+75002+Paris">Ouvrir l’itinéraire</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <address>Café Madam, 150 rue Saint-Denis, 75002 Paris</address>
+    <span>Maquette proposée en décembre 2026</span>
+  </div>
+</footer>
+
+<script>
+  // Met en avant la ligne d'horaires du jour.
+  const jour = String(new Date().getDay());
+  document.querySelectorAll('.horaires tr').forEach(tr => {
+    if (tr.dataset.jours.split(' ').includes(jour)) tr.classList.add('aujourdhui');
+  });
+</script>
+</body>
+</html>
